@@ -7,6 +7,9 @@ The heavy lifting runs at home; the cloud reviews.
 > Open material — share it freely.  
 > By Gabriel Kahler · Florianópolis, Brazil · v1.0 · Dec 2026
 
+**Quick links**  
+[Short version (EN)](docs/ai-building-short-version-EN.pdf) · [Full guide (EN)](docs/ai-building-guide-full-EN.pdf) · [Versão curta (PT)](docs/predio-de-ia-versao-curta-PT.pdf) · [Guia completo (PT)](docs/guia-predio-de-ia-completo-PT.pdf) · [LICENSE](LICENSE)
+
 ---
 
 ## Overview
@@ -21,8 +24,6 @@ The result is a hybrid architecture:
 - **Local model (the basement)** generates heavy first versions (long reports, calculations, memos) with reasoning visible in the output.
 - **Zero inbound ports** — the desktop app keeps an outbound connection; `llama-server` listens only on `127.0.0.1`.
 - **Graceful fallback** — if the local PC is offline, times out, or returns `MODELO_LOCAL_OFFLINE` (exit code 2), the cloud bots continue alone.
-
-I didn’t know how to use GitHub at the time, so I made the guides as PDFs, shared them on Google Drive, and posted about it on X. Nobody commented, and only one stranger liked the post. Now the same material is here, properly organized.
 
 ---
 
@@ -71,7 +72,10 @@ Rule of thumb: with less RAM, drop to a smaller GGUF (~35B) and keep the rest of
 4. Confirm `http://127.0.0.1:8080/health` returns `{"status":"ok"}` after the model finishes loading.
 5. Install the Grok Bot desktop app, keep it signed in, and paste the content of `local-model-rules.txt` into each bot’s instructions.
 
-Full scripts, flag explanations, failover logic, and unattended setup are in the 23-page guides (see `docs/`).
+Full scripts, flag explanations, failover logic, and unattended setup are in the 23-page guides:
+
+- [Full guide (EN)](docs/ai-building-guide-full-EN.pdf)
+- [Guia completo (PT)](docs/guia-predio-de-ia-completo-PT.pdf)
 
 ---
 
@@ -137,3 +141,7 @@ If it helped:
 MIT License — Copyright (c) 2026 Gabriel Kahler.
 
 You can use, copy, modify, and share this material freely. See the [LICENSE](LICENSE) file for the full text.
+
+---
+
+<small>I didn’t know how to use GitHub at first, so I made the guides as PDFs, shared them on Google Drive, and posted about it on X. Nobody commented, and only one stranger liked the post. Now the same material is here, properly organized.</small>
