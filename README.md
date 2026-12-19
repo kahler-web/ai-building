@@ -5,13 +5,13 @@ The heavy lifting runs at home; the cloud reviews.
 
 > Built on the Grok Bot template by Lauren Tan ([@poteto](https://github.com/poteto)).  
 > Open material — share it freely.  
-> By [Gabriel Kahler](mailto:kahler@kahler.com.br) · Florianópolis, Brazil · v1.0 · Dec 2026
+> By Gabriel Kahler · Florianópolis, Brazil · v1.0 · Dec 2026
 
 ---
 
 ## Overview
 
-This repository accompanies the guide **How to build your AI building** (23-page full version + short summary).
+This repository accompanies the guide **How to build your AI building** (23-page full version + short summary, in English and Portuguese).
 
 It started with a misread screenshot of `@poteto`’s Activity Monitor full of “Grok Bot” processes. Those processes were only the desktop app bridging to cloud bots. The idea that stuck was: *what if the heavy work actually ran locally?*
 
@@ -21,6 +21,8 @@ The result is a hybrid architecture:
 - **Local model (the basement)** generates heavy first versions (long reports, calculations, memos) with reasoning visible in the output.
 - **Zero inbound ports** — the desktop app keeps an outbound connection; `llama-server` listens only on `127.0.0.1`.
 - **Graceful fallback** — if the local PC is offline, times out, or returns `MODELO_LOCAL_OFFLINE` (exit code 2), the cloud bots continue alone.
+
+I didn’t know how to use GitHub at the time, so I made the guides as PDFs, shared them on Google Drive, and posted about it on X. Nobody commented, and only one stranger liked the post. Now the same material is here, properly organized.
 
 ---
 
@@ -69,7 +71,7 @@ Rule of thumb: with less RAM, drop to a smaller GGUF (~35B) and keep the rest of
 4. Confirm `http://127.0.0.1:8080/health` returns `{"status":"ok"}` after the model finishes loading.
 5. Install the Grok Bot desktop app, keep it signed in, and paste the content of `local-model-rules.txt` into each bot’s instructions.
 
-Full scripts, flag explanations, failover logic, and unattended setup are in the 23-page guide.
+Full scripts, flag explanations, failover logic, and unattended setup are in the 23-page guides (see `docs/`).
 
 ---
 
@@ -120,13 +122,13 @@ Cloud token savings were not yet baselined from a single night and will be measu
 
 ## Support
 
-This summary is free. The full 23-page guide (every script + step-by-step) is also open material.
+This material is free and open.
 
 If it helped:
 
 - [Buy me a coffee on Ko-fi](https://ko-fi.com/) (link in the PDF)
 - In Brazil: Pix key `3316563e-6235-41be-aa8d-03d18e062282`
-- Or just open an Issue (or Discussion) on this repository with the title **Cafezinho com o Gabriel** and any motivational phrase — I’ll send you the full document for free. No catch.
+- Or just open an Issue (or Discussion) on this repository with the title **Cafezinho com o Gabriel** and any motivational phrase.
 
 ---
 
