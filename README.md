@@ -126,7 +126,7 @@ If it helped:
 
 - [Buy me a coffee on Ko-fi](https://ko-fi.com/) (link in the PDF)
 - In Brazil: Pix key `3316563e-6235-41be-aa8d-03d18e062282`
-- Or just email **kahler@kahler.com.br** with subject **Cafezinho com o Gabriel** and any motivational phrase — I’ll send the full document for free. No catch, no list, no sharing of your email.
+- Or just open an Issue (or Discussion) on this repository with the title **Cafezinho com o Gabriel** and any motivational phrase — I’ll send you the full document for free. No catch.
 
 ---
 
