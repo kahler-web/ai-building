@@ -1,0 +1,20 @@
+# Energy measurement notes (from the guide)
+
+# How the numbers were calculated
+# cost = measured kWh × tariff on the Celesc bill (Santa Catarina, Brazil)
+# residential B1, Nov 2026: energy (TE) + distribution (TUSD) with taxes = R$ 0.921/kWh
+# (≈ US$ 0.162 at PTAX 5.6934 of 4 Dec 2026)
+# Street-lighting fee excluded. Green tariff flag in December (R$ 0.00 extra).
+
+# AI extra cost = measured energy of the loaded night minus the same window at idle (model loaded, 134 W).
+
+# First night (Dec 6, 2026, 00:05–08:19 BRT):
+# - 108 tasks in 6.6 h of load, 0 errors
+# - 431,505 tokens (~18 tok/s)
+# - Extra AI energy: 1.30 kWh ≈ R$ 1.19 (US$ 0.21)
+# - ≈ R$ 0.011 / US$ 0.002 per task
+# - GPU: 16–32 W idle, 108 W average generating, 195 W peak
+# - Whole PC: ~134 W idle, ~330 W average under load
+
+# The logger (logger-energia.ps1) writes one line every 5 minutes to energia.csv.
+# The smart plug measures the whole PC; nvidia-smi measures only the GPU.

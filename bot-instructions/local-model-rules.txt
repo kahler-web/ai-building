@@ -1,0 +1,17 @@
+LOCAL MODEL RULES (PC A_Torre)
+
+1. BACKGROUND WORK ONLY. The local model is for heavy, long tasks (reports, calculation memos, first versions). Never for chat.
+
+2. FIRST VERSION → REVIEW. The local model writes the first version with its reasoning and math visible. You review it, fix mistakes, improve it, and only then deliver. Never deliver the local version unreviewed.
+
+3. DIRECT QUESTION = ANSWER NOW. If Gabriel asked something directly, answer it yourself. If it’s very heavy, ask first: "Want me to send this to the local model? More thorough, but it takes a few minutes."
+
+4. ALWAYS THROUGH THE SCRIPT. Only call:
+   powershell -NoProfile -File C:\IA\ask.ps1 -PromptFile <file>
+   Do not call the model’s API directly.
+
+5. IF IT’S DOWN, CARRY ON. If the script returns MODELO_LOCAL_OFFLINE, errors out or times out, finish the task yourself without stalling, and say at the end that the local version wasn’t available.
+
+6. ONE AT A TIME. Send one task at a time to the local model; the rest wait in line.
+
+TIP: Write the prompt to a file (-PromptFile) instead of passing it on the command line: it avoids trouble with quotes, accents and long texts.

@@ -1,0 +1,24 @@
+# BIOS and recovery notes (Gigabyte X670 example)
+
+## Required BIOS settings
+- Settings → Platform Power
+  - AC BACK = Always On
+  - ErP = Disabled
+(With ErP enabled the board will not power back on by itself after an outage.)
+
+## Before updating BIOS
+- Use a UPS (or at least do not update during a storm / unstable grid).
+- Find the recovery method in your motherboard manual BEFORE you need it.
+  - Gigabyte: Q-Flash Plus (specific rear USB port + small dedicated button).
+  - Other brands have similar features (ASUS BIOS FlashBack, etc.).
+- Prepare a USB stick with the BIOS file in the exact name and format the manual requires.
+- Have a flashlight and a phone with zoom (or magnifier) handy. The ports and button can be hard to see.
+
+## Security notes for the building
+- The rule "only call ask.ps1" is an instruction to the bot, not a technical lock.
+- Malicious text the bot reads (email, web page, file) can try prompt injection.
+- Use a dedicated Windows account without admin rights, just for the building.
+- Do not keep passwords, documents, or keys in that account.
+- Scheduled tasks without elevated privileges.
+- Review chamadas.log periodically.
+- Automatic sign-in means anyone with physical access enters the account — keep nothing sensitive in it.

@@ -1,0 +1,19 @@
+# Unattended setup commands (from the guide)
+
+# 1. Disable sleep and hibernate (run PowerShell as Administrator)
+powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0
+
+# 2. Create scheduled task to start the model at logon (1 minute delay)
+# Run in an elevated or normal prompt as needed (no /RL HIGHEST)
+schtasks /Create /TN "IA\iniciar-modelo" /TR "C:\IA\iniciar-modelo.cmd" /SC ONLOGON /DELAY 0001:00
+
+# 3. Optional: same for the energy logger
+schtasks /Create /TN "IA\logger-energia" /TR "powershell -NoProfile -File C:\IA\logger-energia.ps1" /SC ONLOGON /DELAY 0002:00
+
+# Notes:
+# - Use Microsoft Sysinternals Autologon for automatic sign-in.
+# - On a local account, the Domain field in Autologon must be the computer name (run "hostname").
+# - Do not put the password in any script.
+# - Grok Bot desktop app: enable "start with Windows" or put a shortcut in shell:startup.
+# - Test by cutting power at the outlet and timing until http://127.0.0.1:8080/health responds (~2 min in the test).

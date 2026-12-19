@@ -1,0 +1,136 @@
+# How to build your AI building
+
+**Cloud bots + a local model on your own GPU.**  
+The heavy lifting runs at home; the cloud reviews.
+
+> Built on the Grok Bot template by Lauren Tan ([@poteto](https://github.com/poteto)).  
+> Open material — share it freely.  
+> By [Gabriel Kahler](mailto:kahler@kahler.com.br) · Florianópolis, Brazil · v1.0 · Dec 2026
+
+---
+
+## Overview
+
+This repository accompanies the guide **How to build your AI building** (23-page full version + short summary).
+
+It started with a misread screenshot of `@poteto`’s Activity Monitor full of “Grok Bot” processes. Those processes were only the desktop app bridging to cloud bots. The idea that stuck was: *what if the heavy work actually ran locally?*
+
+The result is a hybrid architecture:
+
+- **Cloud bots (the floors)** handle direct questions, review drafts, fix math/errors, and deliver final answers.
+- **Local model (the basement)** generates heavy first versions (long reports, calculations, memos) with reasoning visible in the output.
+- **Zero inbound ports** — the desktop app keeps an outbound connection; `llama-server` listens only on `127.0.0.1`.
+- **Graceful fallback** — if the local PC is offline, times out, or returns `MODELO_LOCAL_OFFLINE` (exit code 2), the cloud bots continue alone.
+
+---
+
+## Architecture & Routing
+
+1. A request reaches a cloud bot.
+2. Direct questions are answered immediately (or escalated locally only with explicit approval if very heavy).
+3. Heavy background tasks are written to a file and sent through `ask.ps1` (single entry point, one task at a time).
+4. `ask.ps1` tries failover targets in order (`35B` on `:4040` if present, then `Flash` on `:8080`), disables reasoning-only starvation (`enable_thinking=false` + high `max_tokens`), logs the call, and returns stdout.
+5. The cloud bot reviews, corrects, and delivers the final response.
+
+No port forwarding is required. The PC calls the cloud.
+
+---
+
+## Hardware (reference machine: A_Torre)
+
+| Part          | What was used              | Why it matters |
+|---------------|----------------------------|----------------|
+| GPU           | RTX 3080 Ti 12 GB          | Attention layers + KV cache (~11.6 GiB measured) |
+| RAM           | 64 GB DDR5                 | MoE experts live here (rest of the ~87 GB GGUF is mmap’d from NVMe) |
+| Storage       | Fast NVMe (e.g. 990 PRO)   | Required for acceptable mmap performance |
+| Motherboard   | Gigabyte X670              | Needs AC BACK / recovery support |
+| OS            | Windows                    | PowerShell + Task Scheduler (logic is portable) |
+| Metering      | MOES Zigbee smart plug     | Optional but necessary for real energy numbers |
+
+```text
+C:\IA\
+├── llama.cpp\          # llama-server.exe (CUDA build) + cudart
+├── modelos\            # .gguf files (UD-IQ4_XS\*.gguf)
+├── logs\               # chamadas.log, energia.csv, llama-server.log
+├── ask.ps1             # single entry point with failover
+├── iniciar-modelo.cmd
+└── logger-energia.ps1
+```
+
+Rule of thumb: with less RAM, drop to a smaller GGUF (~35B) and keep the rest of the guide unchanged.
+
+---
+
+## Setup (high-level)
+
+1. Download the CUDA x64 build of `llama.cpp` + matching `cudart` and extract to `C:\IA\llama.cpp\`. Verify with `nvidia-smi` and `llama-server.exe --version`.
+2. Download the GGUF (reference: `unsloth/Qwen3.8-Flash-Next-GGUF`, `UD-IQ4_XS` quant, ~87 GB, split parts) into `C:\IA\modelos\`. Point the server at the first part only.
+3. Use `iniciar-modelo.cmd` (included in this repo).
+4. Confirm `http://127.0.0.1:8080/health` returns `{"status":"ok"}` after the model finishes loading.
+5. Install the Grok Bot desktop app, keep it signed in, and paste the content of `local-model-rules.txt` into each bot’s instructions.
+
+Full scripts, flag explanations, failover logic, and unattended setup are in the 23-page guide.
+
+---
+
+## Unattended operation & security
+
+> [!WARNING]
+> Prompt injection cannot be stopped by instructions alone. The rule “only call `ask.ps1`” is an instruction to the bot, not a technical lock. Use a dedicated non-admin Windows account with no secrets, keys, or personal documents, and review `chamadas.log` periodically.
+
+Recovery sequence (tested by pulling the power):
+
+- BIOS: `AC BACK = Always On`, `ErP = Disabled`
+- Disable sleep/hibernate (`powercfg`)
+- Sysinternals Autologon (Domain = computer name on local accounts)
+- 1-minute delayed `ONLOGON` scheduled task for `iniciar-modelo.cmd` (no elevated privileges)
+- Grok Bot app set to start with Windows
+
+BIOS safety note: update on a UPS (or at least not during a storm) and locate the recovery method (Q-Flash Plus on Gigabyte) *before* you need it.
+
+---
+
+## First measured night (Dec 6, 2026)
+
+Overnight test on the RTX 3080 Ti (00:05–08:19 BRT, 6.6 h under load, Celesc B1 tariff R$ 0.921/kWh, PTAX 5.6934):
+
+| Metric                    | Value                          |
+|---------------------------|--------------------------------|
+| Tasks completed           | 108 (0 errors)                 |
+| Tokens generated          | 431,505 (~18 tok/s effective)  |
+| Extra AI energy           | 1.30 kWh ≈ R$ 1.19 (US$ 0.21)  |
+| Energy per task           | ~R$ 0.011 / US$ 0.002          |
+| Whole PC idle (model loaded) | ~134 W                      |
+| Whole PC average under load  | ~330 W                      |
+
+Cloud token savings were not yet baselined from a single night and will be measured over the following weeks of normal use.
+
+> [!NOTE]
+> Chapter 12 of the full guide contains a back-of-the-envelope net-metering estimate for Florianópolis (Law 14.300/2022). It is illustrative only — not an engineering design or quote.
+
+---
+
+## Credits
+
+- Original template & inspiration: Lauren Tan ([@poteto](https://github.com/poteto) on GitHub and X)
+- Author: Gabriel Kahler (Florianópolis, SC, Brazil)
+- A CORASOL® & RAFALUA® project
+
+---
+
+## Support
+
+This summary is free. The full 23-page guide (every script + step-by-step) is also open material.
+
+If it helped:
+
+- [Buy me a coffee on Ko-fi](https://ko-fi.com/) (link in the PDF)
+- In Brazil: Pix key `3316563e-6235-41be-aa8d-03d18e062282`
+- Or just email **kahler@kahler.com.br** with subject **Cafezinho com o Gabriel** and any motivational phrase — I’ll send the full document for free. No catch, no list, no sharing of your email.
+
+---
+
+## License
+
+Open material — share it as much as you like.  
+(If you add a formal `LICENSE` file to the repository, MIT is a reasonable choice for the scripts and text.)
