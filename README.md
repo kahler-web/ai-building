@@ -134,5 +134,6 @@ If it helped:
 
 ## License
 
-Open material — share it as much as you like.  
-(If you add a formal `LICENSE` file to the repository, MIT is a reasonable choice for the scripts and text.)
+MIT License — Copyright (c) 2026 Gabriel Kahler.
+
+You can use, copy, modify, and share this material freely. See the [LICENSE](LICENSE) file for the full text.
