@@ -130,7 +130,7 @@ This material is free and open.
 
 If it helped:
 
-- [Buy me a coffee on Ko-fi](https://ko-fi.com/) (link in the PDF)
+- [Buy me a coffee on Ko-fi](https://ko-fi.com/gabrielkahler)
 - In Brazil: Pix key `3316563e-6235-41be-aa8d-03d18e062282`
 - Or just open an Issue (or Discussion) on this repository with the title **Cafezinho com o Gabriel** and any motivational phrase.
 
