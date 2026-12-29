@@ -35,6 +35,8 @@ The result is a hybrid architecture:
 4. `ask.ps1` tries failover targets in order (`35B` on `:4040` if present, then `Flash` on `:8080`), disables reasoning-only starvation (`enable_thinking=false` + high `max_tokens`), logs the call, and returns stdout.
 5. The cloud bot reviews, corrects, and delivers the final response.
 
+The steps above describe the original routing. For the routing used since Dec 28, 2026, see [Three-mode local models](notes/three-modes-update.md).
+
 No port forwarding is required. The PC calls the cloud.
 
 ---
@@ -113,6 +115,14 @@ Cloud token savings were not yet baselined from a single night and will be measu
 
 > [!NOTE]
 > Chapter 12 of the full guide contains a back-of-the-envelope net-metering estimate for Florianópolis (Law 14.300/2022). It is illustrative only — not an engineering design or quote.
+
+---
+
+## Update: three local modes (Dec 28, 2026)
+
+The local setup was changed from a single model to three modes: Qwen3.6-35B-A3B without thinking (`rapido`) or with thinking (`raciocinio`), on demand, and Qwen3.8-Flash-Next (`pesado`) for batch jobs. The two models take turns on port 8080, and the max-token limit was removed from `ask.ps1`.
+
+See [Three-mode local models](notes/three-modes-update.md) for the measurements, the reasoning behind the change, and what still needs to be verified. The setup steps, scripts, and bot rules elsewhere in this repository describe the original configuration.
 
 ---
 
